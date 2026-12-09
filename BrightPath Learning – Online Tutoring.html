@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BrightPath Learning – Online Tutoring for Grades 6–12</title>
+<meta name="claude:search" content="BrightPath Learning is a demo website for an online tutoring service for school students in grades 6 to 12. It has a home page, about page, services page (one-to-one tutoring, small groups, exam prep, coding) and a contact form. Bold indigo and lime design; a practice education-business site.">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fff; --surface:#f2f3ff; --text:#15183f; --muted:#4a4f7a; --line:#dcdef5;
+  --brand:#4b4fe0; --on-brand:#fff; --accent:#c8f169; --on-accent:#15183f; --deep:#15183f;
+  --font:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1130;--surface:#181b4a;--text:#eceeff;--muted:#a9aedc;--line:#2c3071;--brand:#8c90ff;--on-brand:#0f1130;--deep:#0a0b22;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1130;--surface:#181b4a;--text:#eceeff;--muted:#a9aedc;--line:#2c3071;--brand:#8c90ff;--on-brand:#0f1130;--deep:#0a0b22;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem)}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.65;font-size:1.05rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:20}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,5.5vw,3.8rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:.6rem}
+.lead{color:var(--muted);font-size:1.15rem;max-width:58ch}
+section{padding:4.5rem 0}
+header{background:var(--deep);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:21}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:.85rem 0;gap:1rem}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none}
+.logo b{color:var(--accent)}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav a{text-decoration:none;padding:.45rem .9rem;border-radius:999px;font-size:.98rem}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a[aria-current="page"]{background:var(--accent);color:#15183f;font-weight:700}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;font:inherit;font-weight:700;cursor:pointer}
+.btn-main{background:var(--accent);color:var(--on-accent)}
+.btn-main:hover{filter:brightness(.95)}
+.btn-line{border-color:currentColor}
+.view{display:none}
+.view.on{display:block}
+.hero{background:var(--deep);color:#fff;padding:4.5rem 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:#c9ccf5;font-size:1.2rem;margin:1.2rem 0 2rem;max-width:50ch}
+.hero .row{display:flex;gap:1rem;flex-wrap:wrap}
+.grid{display:grid;gap:1.25rem;margin-top:2.2rem}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem}
+.card h3{font-size:1.2rem;margin:.6rem 0 .4rem}
+.card p{color:var(--muted);font-size:1rem}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-size:1.4rem}
+.step{font-size:2.4rem;font-weight:800;color:var(--brand)}
+.alt{background:var(--surface)}
+.card.plain{background:var(--bg)}
+.page-top{background:var(--surface);padding:3.5rem 0 3rem}
+.checks{list-style:none;display:grid;gap:.5rem;margin-top:1rem}
+.checks li::before{content:"✓";color:var(--brand);font-weight:800;margin-right:.6rem}
+.cta{background:var(--brand);color:var(--on-brand);text-align:center}
+.cta p{max-width:50ch;margin:0 auto 1.6rem}
+.cta .btn-main{background:var(--accent);color:#15183f}
+form{display:grid;gap:1rem;max-width:560px;margin-top:2rem}
+label{font-weight:700;font-size:.95rem;display:grid;gap:.35rem}
+input,select,textarea{font:inherit;padding:.75rem .9rem;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none}
+.err{color:#d6336c;font-size:.9rem;font-weight:400;min-height:1.1em}
+.ok{background:var(--surface);border-left:6px solid var(--brand);padding:1.4rem;border-radius:6px;max-width:560px;margin-top:2rem}
+footer{background:var(--deep);color:#c9ccf5;padding:2.5rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:860px){
+  section{padding:3rem 0}
+  .hero .wrap,.g2,.g3,.g4{grid-template-columns:1fr}
+  nav a{padding:.4rem .6rem;font-size:.92rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home">Bright<b>Path</b></a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Learning that <em>clicks</em>, one session at a time.</h1>
+        <p>Friendly online tutoring for students in grades 6 to 12. Clear explanations, patient tutors and a plan built around how your child learns.</p>
+        <div class="row">
+          <a class="btn btn-main" href="#contact">Book a free trial</a>
+          <a class="btn btn-line" href="#services">Explore services</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 360 300" role="img" aria-label="Illustration of an open book, a lightbulb and a rising path">
+        <rect x="20" y="170" width="320" height="90" rx="14" fill="#4b4fe0"/>
+        <path d="M180 170v90M40 190c50-14 100-8 140 8 40-16 90-22 140-8" stroke="#c8f169" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="180" cy="95" r="52" fill="#c8f169"/>
+        <path d="M160 140h40M166 154h28" stroke="#15183f" stroke-width="6" stroke-linecap="round"/>
+        <path d="M180 62v22M164 80l16 16 16-16" stroke="#15183f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g stroke="#c8f169" stroke-width="5" stroke-linecap="round"><path d="M90 40v18M81 49h18"/><path d="M285 60v14M278 67h14"/><path d="M300 130v12M294 136h12"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Everything a student needs to move forward</h2>
+      <p class="lead">Four ways to learn, all online, all with a real tutor.</p>
+      <div class="grid g4">
+        <div class="card"><div class="ico">👩‍🏫</div><h3>One-to-one tutoring</h3><p>Personal attention, at your child’s pace.</p></div>
+        <div class="card"><div class="ico">👥</div><h3>Small groups</h3><p>Learn with friends in classes of a few students.</p></div>
+        <div class="card"><div class="ico">📝</div><h3>Exam preparation</h3><p>Practice, feedback and revision plans.</p></div>
+        <div class="card"><div class="ico">💻</div><h3>Coding for teens</h3><p>Build real projects, from first line to finished app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="grid g3">
+        <div class="card plain"><div class="step">1</div><h3>Tell us your goal</h3><p>Share the subject, grade and what you’d like to improve.</p></div>
+        <div class="card plain"><div class="step">2</div><h3>Meet your tutor</h3><p>Join a free trial session and see if it’s the right fit.</p></div>
+        <div class="card plain"><div class="step">3</div><h3>Learn and grow</h3><p>Weekly sessions with progress notes for parents.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Ready to take the first step?</h2>
+      <p>Your first trial session is free. No commitment, just a friendly conversation about learning.</p>
+      <a class="btn btn-main" href="#contact">Book a free trial</a>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="v-about">
+  <div class="page-top">
+    <div class="wrap">
+      <h1>About BrightPath</h1>
+      <p class="lead" style="margin-top:1rem">We believe every student can enjoy learning when it is explained the right way.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="grid g2" style="margin-top:0">
+        <div>
+          <h2>Our story</h2>
+          <p style="margin-bottom:1rem">BrightPath started with a simple idea: students don’t struggle because they can’t learn, they struggle because the explanation didn’t fit them. We match every learner with a tutor who explains things in a way that makes sense.</p>
+          <p>Today we support school students in grades 6 to 12 across Maths, Science, English and Coding, from home, on any device.</p>
+        </div>
+        <div>
+          <h2>What we value</h2>
+          <ul class="checks">
+            <li><strong>Patience first:</strong> no question is too small.</li>
+            <li><strong>Understanding over memorising:</strong> we teach the “why”.</li>
+            <li><strong>Clear progress:</strong> parents get regular updates.</li>
+            <li><strong>Safe learning:</strong> verified tutors, structured sessions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Meet your tutor</h2>
+      <p>Try a free session and see the BrightPath difference.</p>
+      <a class="btn btn-main" href="#contact">Book a free trial</a>
+    </div>
+  </section>
+</div>
+
+<!-- SERVICES -->
+<div class="view" id="v-services">
+  <div class="page-top">
+    <div class="wrap">
+      <h1>Our services</h1>
+      <p class="lead" style="margin-top:1rem">Choose the format that suits your child. You can switch any time.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="grid g2" style="margin-top:0">
+        <div class="card"><div class="ico">👩‍🏫</div><h3>One-to-one tutoring</h3><p>A dedicated tutor and a plan built around your child’s needs.</p>
+          <ul class="checks"><li>Maths, Science, English</li><li>Flexible timings</li><li>Weekly progress notes</li></ul></div>
+        <div class="card"><div class="ico">👥</div><h3>Small-group classes</h3><p>Interactive classes with a handful of classmates.</p>
+          <ul class="checks"><li>Discussion and teamwork</li><li>Fixed weekly schedule</li><li>Friendly and affordable</li></ul></div>
+        <div class="card"><div class="ico">📝</div><h3>Exam preparation</h3><p>Focused revision before school and board exams.</p>
+          <ul class="checks"><li>Practice papers</li><li>Doubt-clearing sessions</li><li>Revision timetable</li></ul></div>
+        <div class="card"><div class="ico">💻</div><h3>Coding for teens</h3><p>Learn to build websites and simple apps step by step.</p>
+          <ul class="checks"><li>Beginner friendly</li><li>Project-based learning</li><li>Portfolio at the end</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Not sure which one to pick?</h2>
+      <p>Tell us about your child and we’ll suggest the best fit.</p>
+      <a class="btn btn-main" href="#contact">Talk to us</a>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact">
+  <div class="page-top">
+    <div class="wrap">
+      <h1>Book a free trial</h1>
+      <p class="lead" style="margin-top:1rem">Fill in the form and we’ll get back to you soon.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <form id="f" novalidate>
+        <label>Parent or student name<input id="n" autocomplete="name"><span class="err" id="en"></span></label>
+        <label>Email<input id="e" type="email" autocomplete="email"><span class="err" id="ee"></span></label>
+        <label>Grade
+          <select id="g"><option value="">Select grade</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+          <span class="err" id="eg"></span></label>
+        <label>What would you like help with?<textarea id="m" rows="4"></textarea></label>
+        <button class="btn btn-main" type="submit" style="background:var(--brand);color:var(--on-brand)">Send request</button>
+      </form>
+      <div class="ok" id="ok" hidden>
+        <h3>Thank you!</h3>
+        <p>Your request has been noted. This is a demo site, so nothing was actually sent.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 BrightPath Learning · Demo website made with AI for a practice task</span>
+    <span>hello@brightpath.example</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views=["home","about","services","contact"];
+  function show(){
+    var h=(location.hash||"#home").slice(1);
+    if(views.indexOf(h)<0)h="home";
+    views.forEach(function(v){document.getElementById("v-"+v).classList.toggle("on",v===h)});
+    document.querySelectorAll("[data-nav]").forEach(function(a){
+      if(a.dataset.nav===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    document.title=(h==="home"?"":h.charAt(0).toUpperCase()+h.slice(1)+" – ")+"BrightPath Learning";
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);show();
+
+  var f=document.getElementById("f");
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var n=document.getElementById("n").value.trim(),
+        e=document.getElementById("e").value.trim(),
+        g=document.getElementById("g").value,ok=true;
+    document.getElementById("en").textContent=n?"":"Please enter a name.";
+    document.getElementById("ee").textContent=/^\S+@\S+\.\S+$/.test(e)?"":"Please enter a valid email.";
+    document.getElementById("eg").textContent=g?"":"Please choose a grade.";
+    if(!n||!/^\S+@\S+\.\S+$/.test(e)||!g)return;
+    f.hidden=true;document.getElementById("ok").hidden=false;
+  });
+})();
+</script>
+</body>
+</html>
